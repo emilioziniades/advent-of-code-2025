@@ -16,7 +16,7 @@ from advent_of_code_2025.fetch import fetch
         param(1, "example", 6, day01.part_two, id="day01_part2_example"),
         param(1, "input", 6175, day01.part_two, id="day01_part2_input"),
         param(2, "example", 1227775554, day02.part_one, id="day02_part1_example"),
-        param(2, "input", 1227775554, day02.part_one, id="day02_part2_example"),
+        param(2, "input", 26255179562, day02.part_one, id="day02_part1_input"),
     ],
 )
 def test_solve(day: int, prefix: str, expected: int, testfn: Callable[[Path], int]):
