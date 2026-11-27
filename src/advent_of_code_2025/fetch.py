@@ -19,5 +19,4 @@ def fetch(day: int):
     resp.raise_for_status()
 
     body = resp.text
-    print(body)
     input_file.write_text(body)
