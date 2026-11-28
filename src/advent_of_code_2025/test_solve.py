@@ -2,9 +2,8 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
-from pytest import param
 
-from advent_of_code_2025 import day01, day02
+from advent_of_code_2025 import day01, day02, day03
 from advent_of_code_2025.fetch import fetch
 
 cases = [
@@ -16,6 +15,8 @@ cases = [
     (2, "input", 26255179562, day02.part_one),
     (2, "example", 4174379265, day02.part_two),
     (2, "input", 31680313976, day02.part_two),
+    (3, "example", 357, day03.part_one),
+    (3, "input", 17107, day03.part_one),
 ]
 
 
