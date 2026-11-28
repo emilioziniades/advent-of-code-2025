@@ -10,27 +10,20 @@ def parse_input(file: Path) -> list[tuple[int, int]]:
 
 
 def part_one(file: Path) -> int:
-    total = 0
-    for start, end in parse_input(file):
-        print("-----")
-        total += count_invalid_ids(start, end)
-
-    return total
+    return sum(
+        sum_invalid_ids(start, end, max_repeat=2) for (start, end) in parse_input(file)
+    )
 
 
 def part_two(file: Path) -> int:
-    total = 0
-    for start, end in parse_input(file):
-        print("-----")
-        total += count_invalid_ids_part_two(start, end)
-
-    return total
+    return sum(sum_invalid_ids(start, end) for (start, end) in parse_input(file))
 
 
-# TODO: should be sum_invalid_ids
-# TODO: fold this into part one with a 'max_repeat_count' optional parameter
-def count_invalid_ids_part_two(start: int, end: int) -> int:
-    print(f"{start=} {end=}")
+def sum_invalid_ids(
+    start: int,
+    end: int,
+    max_repeat: int | None = None,
+) -> int:
     assert end > start
 
     n_digits_start = n_digits(start)
@@ -40,18 +33,21 @@ def count_invalid_ids_part_two(start: int, end: int) -> int:
     if n_digits_end > n_digits_start:
         assert n_digits_end == n_digits_start + 1
         largest_same_digit = largest_same_digit_n(start)
-        return count_invalid_ids_part_two(
+        return sum_invalid_ids(
             start,
             largest_same_digit,
-        ) + count_invalid_ids_part_two(
+            max_repeat,
+        ) + sum_invalid_ids(
             largest_same_digit + 1,
             end,
+            max_repeat,
         )
 
     assert n_digits_end == n_digits_start
 
     ids = set()
-    for repeat_count in range(2, n_digits_start + 1):
+    max_repeat_count = max_repeat if max_repeat else n_digits_start
+    for repeat_count in range(2, max_repeat_count + 1):
         # n_digits_start does not wholly divide repeat,
         # so cannot form invalid IDs with the same number of digits
         if n_digits_start % repeat_count != 0:
@@ -68,51 +64,9 @@ def count_invalid_ids_part_two(start: int, end: int) -> int:
             id = int(str(i) * repeat_count)
             assert n_digits(id) == n_digits_start
             if id >= start and id <= end:
-                print(f"\t{id=}")
                 ids.add(id)
-            else:
-                print(f"\tbad: {id=}")
 
     return sum(ids)
-
-
-def count_invalid_ids(start: int, end: int) -> int:
-    print(f"{start=} {end=}")
-    assert end > start
-
-    n_digits_start = n_digits(start)
-    n_digits_end = n_digits(end)
-
-    # if end has more digits than start, split into two intervals and do the algorithm again for each interval
-    if n_digits_end > n_digits_start:
-        assert n_digits_end == n_digits_start + 1
-        largest_same_digit = largest_same_digit_n(start)
-        return count_invalid_ids(start, largest_same_digit) + count_invalid_ids(
-            largest_same_digit + 1, end
-        )
-
-    assert n_digits_end == n_digits_start
-
-    # odd numbers can never have invalid IDs
-    if n_digits_start % 2 != 0:
-        return 0
-
-    start_first_half = first_half_digits(start)
-    end_first_half = first_half_digits(end)
-
-    # construct invalid IDs and check if in range
-    # this way we search far fewer numbers than a naive range
-    total = 0
-    for i in range(start_first_half, end_first_half + 1):
-        id = int(str(i) + str(i))
-        print(f"\t{id=}")
-
-        if id >= start and id <= end:
-            total += id
-        else:
-            print(f"bad: {id=}")
-
-    return total
 
 
 def n_digits(n: int) -> int:
