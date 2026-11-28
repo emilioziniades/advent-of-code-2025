@@ -7,19 +7,22 @@ from pytest import param
 from advent_of_code_2025 import day01, day02
 from advent_of_code_2025.fetch import fetch
 
+cases = [
+    (1, "example", 3, day01.part_one),
+    (1, "input", 1102, day01.part_one),
+    (1, "example", 6, day01.part_two),
+    (1, "input", 6175, day01.part_two),
+    (2, "example", 1227775554, day02.part_one),
+    (2, "input", 26255179562, day02.part_one),
+    (2, "example", 4174379265, day02.part_two),
+    (2, "input", 31680313976, day02.part_two),
+]
+
 
 @pytest.mark.parametrize(
     "day, prefix, expected, testfn",
-    [
-        param(1, "example", 3, day01.part_one, id="day01_part1_example"),
-        param(1, "input", 1102, day01.part_one, id="day01_part1_input"),
-        param(1, "example", 6, day01.part_two, id="day01_part2_example"),
-        param(1, "input", 6175, day01.part_two, id="day01_part2_input"),
-        param(2, "example", 1227775554, day02.part_one, id="day02_part1_example"),
-        param(2, "input", 26255179562, day02.part_one, id="day02_part1_input"),
-        param(2, "example", 4174379265, day02.part_two, id="day02_part2_example"),
-        param(2, "input", 31680313976, day02.part_two, id="day02_part2_input"),
-    ],
+    cases,
+    ids=[f"day{day:02}.{testfn.__name__}.{prefix}" for day, prefix, _, testfn in cases],
 )
 def test_solve(day: int, prefix: str, expected: int, testfn: Callable[[Path], int]):
 
