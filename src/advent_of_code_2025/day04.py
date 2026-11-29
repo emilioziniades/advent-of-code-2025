@@ -10,27 +10,49 @@ def parse_input(file: Path) -> dict[complex, str]:
 
 
 def part_one(file: Path) -> int:
+    return len(removable_items(parse_input(file)))
+
+
+def part_two(file: Path) -> int:
     grid = parse_input(file)
 
     total = 0
 
-    for pos, cell in grid.items():
-        if cell != "@":
-            continue
+    while True:
+        removables = removable_items(grid)
+        n_removables = len(removables)
 
-        n_adjacent = 0
-        for neighbour in neighbours(pos):
-            if neighbour not in grid:
-                continue
+        if n_removables == 0:
+            break
 
-            if grid[neighbour] == "@":
-                n_adjacent += 1
+        for removable in removables:
+            grid.pop(removable)
 
-        if n_adjacent < 4:
-            print(pos, cell)
-            total += 1
+        total += n_removables
 
     return total
+
+
+def removable_items(grid) -> list[complex]:
+    removable = []
+
+    for pos, cell in grid.items():
+        if cell == "@" and can_remove(pos, grid):
+            removable.append(pos)
+
+    return removable
+
+
+def can_remove(pos: complex, grid: dict[complex, str]) -> bool:
+    n_adjacent = 0
+    for neighbour in neighbours(pos):
+        if neighbour not in grid:
+            continue
+
+        if grid[neighbour] == "@":
+            n_adjacent += 1
+
+    return n_adjacent < 4
 
 
 def neighbours(pos: complex) -> list[complex]:
