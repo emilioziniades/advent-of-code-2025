@@ -1,11 +1,13 @@
 from pathlib import Path
 
 
-def parse_input(file: Path) -> dict[complex, str]:
+def parse_input(file: Path) -> set[complex]:
+    # we can omit empty cells and just use a set
     return {
-        complex(x, y): cell
+        complex(x, y)
         for y, row in enumerate(file.read_text().splitlines())
         for x, cell in enumerate(row)
+        if cell == "@"
     }
 
 
@@ -25,34 +27,19 @@ def part_two(file: Path) -> int:
         if n_removables == 0:
             break
 
-        for removable in removables:
-            grid.pop(removable)
+        grid.difference_update(removables)
 
         total += n_removables
 
     return total
 
 
-def removable_items(grid) -> list[complex]:
-    removable = []
-
-    for pos, cell in grid.items():
-        if cell == "@" and can_remove(pos, grid):
-            removable.append(pos)
-
-    return removable
+def removable_items(grid: set[complex]) -> list[complex]:
+    return [pos for pos in grid if can_remove(pos, grid)]
 
 
-def can_remove(pos: complex, grid: dict[complex, str]) -> bool:
-    n_adjacent = 0
-    for neighbour in neighbours(pos):
-        if neighbour not in grid:
-            continue
-
-        if grid[neighbour] == "@":
-            n_adjacent += 1
-
-    return n_adjacent < 4
+def can_remove(pos: complex, grid: set[complex]) -> bool:
+    return len([neighbour for neighbour in neighbours(pos) if neighbour in grid]) < 4
 
 
 def neighbours(pos: complex) -> list[complex]:
