@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from advent_of_code_2025 import day01, day02, day03, day04
+from advent_of_code_2025 import day01, day02, day03, day04, day05
 from advent_of_code_2025.fetch import fetch
 
 cases = [
@@ -23,6 +23,8 @@ cases = [
     (4, "input", 1474, day04.part_one),
     (4, "example", 43, day04.part_two),
     (4, "input", 8910, day04.part_two),
+    (5, "example", 3, day05.part_one),
+    (5, "input", 737, day05.part_one),
 ]
 
 
