@@ -1,8 +1,8 @@
 set dotenv-load
 
 [default]
-test:
-    uv run pytest
+test pattern="":
+    uv run pytest {{ if pattern != "" { "-k " + pattern } else { "" } }}
 
 lint:
     uv run ty check
