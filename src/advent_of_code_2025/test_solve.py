@@ -17,6 +17,8 @@ cases = [
     (2, "input", 31680313976, day02.part_two),
     (3, "example", 357, day03.part_one),
     (3, "input", 17107, day03.part_one),
+    (3, "example", 3121910778619, day03.part_two),
+    (3, "input", 169349762274117, day03.part_two),
 ]
 
 
