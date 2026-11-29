@@ -32,7 +32,7 @@ cases = [
     (6, "example", 3263827, day06.part_two),
     (6, "input", 6019576291014, day06.part_two),
     (7, "example", 21, day07.part_one),
-    # (7, "input", 0, day07.part_one),
+    (7, "input", 1541, day07.part_one),
 ]
 
 
