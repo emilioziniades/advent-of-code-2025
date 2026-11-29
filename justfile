@@ -5,17 +5,20 @@ test:
     uv run pytest
 
 lint:
-    ty check
-    ruff check
+    uv run ty check
+    uv run ruff check
 
 format:
-    ruff check --select I --fix .
-    ruff format .
+    uv run ruff check --select I --fix .
+    uv run ruff format .
 
 check-format:
-    ruff format . --check
+    uv run ruff format . --check
 
 watch pattern="":
     watchexec -c -r --no-process-group -- uv run pytest {{ if pattern != "" { "-k " + pattern } else { "" } }}
+
+sync:
+    uv sync --locked
 
 all: format lint test

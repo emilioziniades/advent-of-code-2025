@@ -18,7 +18,10 @@ jobs:
           key: test-data-${{ github.run_id }}
           restore-keys: test-data
       - uses: astral-sh/setup-uv@v10.4.0
+        with:
+           enable-cache: true
       - uses: extractions/setup-just@v4
+      - run: just sync
       - run: just check-format
       - run: just lint
       - run: just test
