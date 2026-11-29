@@ -12,6 +12,9 @@ format:
     ruff check --select I --fix .
     ruff format .
 
+check-format:
+    ruff format . --check
+
 watch pattern="":
     watchexec -c -r --no-process-group -- uv run pytest {{ if pattern != "" { "-k " + pattern } else { "" } }}
 
