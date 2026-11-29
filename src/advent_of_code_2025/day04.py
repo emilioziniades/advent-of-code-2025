@@ -1,14 +1,12 @@
 from pathlib import Path
 
+from advent_of_code_2025.grid import neighbours, to_grid
+
 
 def parse_input(file: Path) -> set[complex]:
+    grid = to_grid(file)
     # we can omit empty cells and just use a set
-    return {
-        complex(x, y)
-        for y, row in enumerate(file.read_text().splitlines())
-        for x, cell in enumerate(row)
-        if cell == "@"
-    }
+    return {n for n, cell in grid.items() if cell == "@"}
 
 
 def part_one(file: Path) -> int:
@@ -40,7 +38,3 @@ def removable_items(grid: set[complex]) -> list[complex]:
 
 def can_remove(pos: complex, grid: set[complex]) -> bool:
     return len([neighbour for neighbour in neighbours(pos) if neighbour in grid]) < 4
-
-
-def neighbours(pos: complex) -> list[complex]:
-    return [pos + complex(dx, dy) for dx in [1, 0, -1] for dy in [1, 0, -1] if dx or dy]
