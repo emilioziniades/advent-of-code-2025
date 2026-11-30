@@ -38,7 +38,7 @@ cases = [
     (8, "part_one", "example", 40, day08.part_one_outer(10)),
     (8, "part_one", "input", 140008, day08.part_one_outer(1000)),
     (8, "part_two", "example", 25272, day08.part_two),
-    # (8, "part_two", "input", 140008, day08.part_one_outer(1000)),
+    (8, "part_two", "input", 9253260633, day08.part_two),
 ]
 
 

@@ -34,6 +34,11 @@ def part_one_outer(max_connections: int) -> Callable[[Path], int]:
     return part_one
 
 
+def part_two(file: Path) -> int:
+    boxes = parse_input(file)
+    return fully_connect_circuit(boxes)
+
+
 # find connected components using dfs and a visited list
 def connected_components[T](graph: dict[T, set[T]]) -> list[set[T]]:
     seen = set()
@@ -55,11 +60,24 @@ def connected_components[T](graph: dict[T, set[T]]) -> list[set[T]]:
     return components
 
 
-def build_circuits(
-    boxes: list[Point3], max_connections: int
-) -> dict[Point3, set[Point3]]:
+def fully_connect_circuit(boxes: list[Point3]) -> int:
+    ordered_distances = pairwise_distances_ascending(boxes)
 
-    # pairwise distances for all box pairs
+    total_boxes = len(boxes)
+    connected_boxes = set()
+    for (b1, b2), _ in ordered_distances:
+        connected_boxes.add(b1)
+        connected_boxes.add(b2)
+        # find the moment all circuits get connected
+        if len(connected_boxes) == total_boxes:
+            return b1.x * b2.x
+
+    assert False, "should have connected all boxes"
+
+
+def pairwise_distances_ascending(
+    boxes: list[Point3],
+) -> list[tuple[tuple[Point3, Point3], float]]:
     distances: dict[tuple[Point3, Point3], float] = {}
 
     for b1 in boxes:
@@ -68,11 +86,21 @@ def build_circuits(
                 continue
 
             pair = (min(b1, b2), max(b1, b2))
+            if pair in distances:
+                continue
+
             distance = b1.distance(b2)
             distances[pair] = distance
 
+    return sorted(distances.items(), key=lambda x: x[1])
+
+
+def build_circuits(
+    boxes: list[Point3], max_connections: int
+) -> dict[Point3, set[Point3]]:
+
     # take n closest boxes
-    ordered_distances = sorted(distances.items(), key=lambda x: x[1])
+    ordered_distances = pairwise_distances_ascending(boxes)
     ordered_distances = ordered_distances[:max_connections]
 
     # connect the boxes
