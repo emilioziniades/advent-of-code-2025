@@ -23,3 +23,13 @@ def area(p1: Point, p2: Point) -> int:
 def part_one(file: Path) -> int:
     cells = parse_input(file)
     return max(area(*pair) for pair in combinations(cells, 2))
+
+
+def part_two(file: Path) -> int:
+    cells = parse_input(file)
+
+    print(max(i[0] for i in cells))
+    print(min(i[0] for i in cells))
+    print(max(i[1] for i in cells))
+    print(min(i[1] for i in cells))
+    return 0
