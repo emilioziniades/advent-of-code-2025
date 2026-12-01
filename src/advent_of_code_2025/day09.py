@@ -1,23 +1,19 @@
 from itertools import combinations
 from pathlib import Path
 
-type Point = tuple[int, int]
 
-
-def parse_input(file: Path) -> list[Point]:
-    def parse_row(row: str) -> Point:
+def parse_input(file: Path) -> list[complex]:
+    def parse_row(row: str) -> complex:
         ns = row.split(",")
-        return (int(ns[0]), int(ns[1]))
+        return complex(int(ns[0]), int(ns[1]))
 
     return [parse_row(row) for row in file.read_text().splitlines()]
 
 
-def area(p1: Point, p2: Point) -> int:
-    x1, y1 = p1
-    x2, y2 = p2
+def area(p1: complex, p2: complex) -> int:
     # +1 because it's a grid
-    area = (abs(y2 - y1) + 1) * (abs(x2 - x1) + 1)
-    return area
+    area = (abs(p2.imag - p1.imag) + 1) * (abs(p2.real - p1.real) + 1)
+    return int(area)
 
 
 def part_one(file: Path) -> int:
