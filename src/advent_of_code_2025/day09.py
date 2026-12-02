@@ -22,53 +22,41 @@ def part_one(file: Path) -> int:
 
 
 def part_two(file: Path) -> int:
+    # we check every possible rectangle. for every rectangle, if it is not fully inside the polygon (see A below) then reject it. Calculate it's area. Find the max area
+    # A. To check if a rectangle is fully inside the polygon we must ensure (i) no overlaps with the polygon edge and (ii) it is in-fact inside and not outside the polygon. We can do AABB for (i) and an odd-even raycasting for (ii)u
     cells = parse_input(file)
+    edges = list(pairwise(cells + cells[:1]))
+    rectangles = list(combinations(cells, 2))
 
-    red_cells = set(cells)
-    green_cells = set()
+    max_area = 0
 
-    # fill in outline
-    for p1, p2 in pairwise(cells + cells[:1]):
-        if p1.real == p2.real:
-            green_cells.update(
-                complex(p1.real, i)
-                for i in range(
-                    int(min(p1.imag, p2.imag)) + 1, int(max(p1.imag, p2.imag))
-                )
-            )
-        elif p1.imag == p2.imag:
-            green_cells.update(
-                {
-                    complex(i, p1.imag)
-                    for i in range(
-                        int(min(p1.real, p2.real)) + 1, int(max(p1.real, p2.real))
-                    )
-                }
-            )
-        else:
-            raise ValueError(f"p1 {p1} and p2 {p2} don't share a row or column")
+    for rectangle in rectangles:
+        p1, p2 = rectangle
+        if valid(rectangle, edges):
+            max_area = max(max_area, area(p1, p2))
 
-    # fill in inner cells
-    max_x = max(i.real for i in cells)
-    max_y = max(i.imag for i in cells)
+    return max_area
 
-    for x in range(int(max_x) + 1):
-        pass
 
-    print(max_x, max_y)
+def valid(rectangle: tuple[complex, complex], edges: list[tuple[complex, complex]]):
+    no_overlaps = all(not overlaps(rectangle, edge) for edge in edges)
+    inside = is_inside(center(rectangle), edges)
+    return no_overlaps and inside
 
-    print(len(red_cells))
-    print(len(green_cells))
 
-    # we need to figure out how a way to intelligently rule out squares.
-    # so we need to answer the question "what is NOT a valid square"?
-    # A valid square is one where all its cells are are red or green
-    # The naive way is: construct a set of all the red and green cells
-    # (how would you even begin to do that ... you would need to figure out the outer loop and have logic for "this is inside that loop")
-    # there must be a more elegant, geometric approach to this that I am missing...
+def overlaps(rectangle: tuple[complex, complex], edge: tuple[complex, complex]) -> bool:
+    # TODO: implement this with AABB
+    return False
 
-    # print(max(i[0] for i in cells))
-    # print(min(i[0] for i in cells))
-    # print(max(i[1] for i in cells))
-    # print(min(i[1] for i in cells))
-    return 0
+
+def is_inside(p: complex, edges: list[tuple[complex, complex]]) -> bool:
+    # TODO: implement this with 1D raycasting and half-open intervals
+    return False
+
+
+def center(rectangle: tuple[complex, complex]) -> complex:
+    p1, p2 = rectangle
+    return complex(
+        (max(p1.real, p2.real) - min(p1.real, p2.real)) // 2,
+        (max(p1.imag, p2.imag) - min(p1.imag, p2.imag)) // 2,
+    )
