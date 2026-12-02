@@ -2,7 +2,7 @@ set dotenv-load
 
 [default]
 test pattern="":
-    uv run pytest {{ if pattern != "" { "-k " + pattern } else { "" } }}
+    uv run pytest {{ if pattern != "" { "-k " + quote(pattern) } else { "" } }}
 
 lint:
     uv run ty check
@@ -16,7 +16,7 @@ check-format:
     uv run ruff format . --check
 
 watch pattern="":
-    watchexec -c -r --no-process-group -- uv run pytest {{ if pattern != "" { "-k " + pattern } else { "" } }}
+    watchexec -c -r --no-process-group --shell none -- uv run pytest {{ if pattern != "" { "-k " + quote(pattern) } else { "" } }}
 
 sync:
     uv sync --locked
