@@ -1,7 +1,7 @@
 from collections import defaultdict
 from pathlib import Path
 
-from advent_of_code_2025.collections import OrderedSet
+from advent_of_code_2025.containers import OrderedSet
 from advent_of_code_2025.grid import to_grid
 
 
