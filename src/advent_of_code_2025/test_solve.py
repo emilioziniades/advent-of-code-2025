@@ -13,6 +13,7 @@ from advent_of_code_2025 import (
     day07,
     day08,
     day09,
+    day10,
 )
 from advent_of_code_2025.fetch import fetch
 
@@ -53,6 +54,8 @@ cases = [
     (9, "part_one", "input", 4771508457, day09.part_one),
     (9, "part_two", "example", 24, day09.part_two),
     (9, "part_two", "input", 1539809693, day09.part_two),
+    (10, "part_one", "example", 7, day10.part_one),
+    (10, "part_one", "input", 447, day10.part_one),
 ]
 
 
