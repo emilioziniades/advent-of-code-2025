@@ -56,6 +56,8 @@ cases = [
     (9, "part_two", "input", 1539809693, day09.part_two),
     (10, "part_one", "example", 7, day10.part_one),
     (10, "part_one", "input", 447, day10.part_one),
+    # (10, "part_two", "example", 33, day10.part_two),
+    # (10, "part_two", "input", 0, day10.part_two),
 ]
 
 
