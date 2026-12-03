@@ -16,7 +16,7 @@ check-format:
     uv run ruff format . --check
 
 watch pattern="":
-    watchexec -c -r --no-process-group --shell none -- uv run pytest {{ if pattern != "" { "-k " + quote(pattern) } else { "" } }}
+    watchexec -c -r --no-process-group -e py --shell none -- uv run pytest {{ if pattern != "" { "-k " + quote(pattern) } else { "" } }}
 
 sync:
     uv sync --locked
